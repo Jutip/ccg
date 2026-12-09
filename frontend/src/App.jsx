@@ -6,10 +6,10 @@ import Guide from './components/Guide.jsx'
 import { apiRequest } from './services/api.js'
 
 const navigation = [
-  { name: 'Dashboard', icon: '▦' },
-  { name: 'My Garage', icon: '🚗' },
-  { name: 'Maintenance', icon: '🔧' },
-  { name: 'Car Care Guide', icon: '✦' },
+  { name: 'Dashboard' },
+  { name: 'My Garage' },
+  { name: 'Maintenance' },
+  { name: 'Car Care Guide' },
 ]
 
 
@@ -83,7 +83,6 @@ function App() {
       setDashboardError('')
 
       try {
-        // Retrieve dashboard summary and vehicle list
         const [summaryResult, vehicleResult] = await Promise.all([
           apiRequest('dashboard/summary.php'),
           apiRequest('vehicles/read.php'),
@@ -181,7 +180,7 @@ function App() {
       value: String(summary.upcoming_maintenance ?? 0).padStart(2, '0'),
       description: 'Scheduled services',
       icon: '◷',
-      color: 'bg-emerald-50 text-emerald-600',
+      color: 'bg-emerald-50 text-[#92516B]',
     },
     {
       label: 'Overdue',
@@ -206,22 +205,23 @@ function App() {
 
 
   return (
-    <div className="ccg-shell min-h-screen bg-slate-100 text-slate-900">
-      <aside className="ccg-sidebar bg-slate-950 px-5 py-6 text-white lg:fixed lg:inset-y-0 lg:w-64">
+    <div className="min-h-screen bg-[#F4F5F9] text-slate-900">
+      <aside className="bg-[#151A2D] px-5 py-6 text-white lg:fixed lg:inset-y-0 lg:w-64">
         <div className="flex items-center gap-3">
-          <div className="ccg-logo-frame flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl p-1.5">
-            <img
-              src="/car-care-logo.png"
-              alt="Car Care Guide car logo"
-              className="h-full w-full object-contain"
-            />
-          </div>
+          <img
+            src="/car-care-logo.png"
+            alt="Car Care Guide logo"
+            className="h-11 w-11 object-contain"
+          />
           <div>
-            <h1 className="font-extrabold tracking-wide">CAR CARE</h1>
-            <p className="text-xs tracking-widest text-emerald-400">GUIDE</p>
+            <h1 className="font-extrabold tracking-wide text-[#F5F2F6]">CAR CARE</h1>
+            <p className="text-xs tracking-widest text-[#B7C9E8]">GUIDE</p>
           </div>
         </div>
-        <div className="mb-3 mt-10 text-xs font-semibold uppercase tracking-widest text-slate-500">Main Menu</div>
+
+        <div className="mb-3 mt-10 text-xs font-semibold uppercase tracking-widest text-[#A5A9BA]">
+          Main Menu
+        </div>
 
         <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1">
           {navigation.map((item) => {
@@ -230,36 +230,37 @@ function App() {
               <button
                 key={item.name}
                 onClick={() => {
-                      setActivePage(item.name)
-
-                      if (item.name === 'Dashboard') {
-                        setRefreshDashboard((previous) => previous + 1)
-                      }
-                    }}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium transition ${
+                  setActivePage(item.name)
+                  if (item.name === 'Dashboard') {
+                    setRefreshDashboard((previous) => previous + 1)
+                  }
+                }}
+                className={`rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    ? 'border-[#8B526F] bg-gradient-to-r from-[#744052] to-[#315A83] text-white shadow-sm'
+                    : 'border-transparent text-[#D6D9E4] hover:border-white/10 hover:bg-white/5 hover:text-white'
                 }`}
               >
-                <span className="text-lg">{item.icon}</span>
-                <span>{item.name}</span>
+                {item.name}
               </button>
             )
           })}
         </nav>
 
-        <div className="mt-10 hidden rounded-2xl border border-slate-800 bg-slate-900 p-4 lg:block">
-          <div className="text-2xl">🛠️</div>
-          <p className="mt-3 text-sm font-semibold">Learn to care for your car.</p>
-          <p className="mt-2 text-xs leading-relaxed text-slate-400">Small maintenance habits can help keep your vehicle in good shape.</p>
+        <div className="mt-10 hidden rounded-2xl border border-white/10 bg-white/[0.04] p-4 lg:block">
+          <p className="text-sm font-semibold text-[#F0EAF0]">Learn to care for your car.</p>
+          <p className="mt-2 text-xs leading-relaxed text-[#B8BECE]">
+            Small maintenance habits can help keep your vehicle in good shape.
+          </p>
         </div>
-        <div className="mt-10 hidden border-t border-slate-800 pt-5 text-xs text-slate-500 lg:block">Car Care Guide © 2026</div>
+        <div className="mt-10 hidden border-t border-white/10 pt-5 text-xs text-[#9DA6BB] lg:block">
+          Car Care Guide © 2026
+        </div>
       </aside>
 
       <main className="min-w-0 lg:ml-64">
         
-<header className="ccg-header border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
+<header className="border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
 
   <div className="flex items-center justify-between">
 
@@ -285,7 +286,7 @@ function App() {
         </p>
       </div>
 
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-bold text-emerald-700">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8DDE6] font-bold text-[#75445F]">
         {user.full_name
           .split(' ')
           .filter(Boolean)

@@ -184,29 +184,44 @@ export default function Guide() {
 
   return (
     <div className="space-y-7">
-      <section className="ccg-guide-hero relative isolate overflow-hidden rounded-3xl p-6 text-white sm:p-9 lg:p-10">
-        <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-rose-100">
-            Learn the basics
-          </span>
-          <h2 className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            A little car knowledge goes a long way.
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            New to car ownership? Explore beginner-friendly guides that help you understand your vehicle and build better maintenance habits.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">8 Beginner Guides</span>
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">Easy to Understand</span>
-            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-2">Learn at Your Own Pace</span>
+      <section className="ccg-guide-hero relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-rose-950 p-6 text-white shadow-lg sm:p-9 lg:p-10">
+        <div className="relative z-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <span className="inline-flex rounded-full border border-rose-400/30 bg-rose-500/20 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-rose-200">
+              Learn the basics
+            </span>
+            <h2 className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+              A little car knowledge goes a long way.
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+              New to car ownership? Explore beginner-friendly guides that help you understand your vehicle and build better maintenance habits.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2 text-white">
+                8 Beginner Guides
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2 text-white">
+                Easy to Understand
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2 text-white">
+                Learn at Your Own Pace
+              </span>
+            </div>
+          </div>
+
+          <div className="shrink-0 self-center">
+            <img
+              src="/car-care-logo.png"
+              alt="Car Care Guide logo"
+              className="h-32 w-32 object-contain drop-shadow-2xl sm:h-40 sm:w-40 lg:h-48 lg:w-48"
+            />
           </div>
         </div>
-        <img
-          src="/car-care-logo.png"
-          alt="Car Care Guide car silhouette"
-          className="pointer-events-none absolute -right-5 bottom-0 z-0 hidden h-56 w-56 object-contain opacity-25 drop-shadow-2xl sm:block lg:h-64 lg:w-64"
+
+        <div
+          aria-hidden="true"
+          className="ccg-guide-stripe pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-20"
         />
-        <div aria-hidden="true" className="ccg-guide-stripe pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-40" />
       </section>
 
       <section>
