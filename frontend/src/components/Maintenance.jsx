@@ -34,9 +34,9 @@ function formatDate(dateValue) {
 
 function getStatusClasses(status) {
   const styles = {
-    Upcoming: 'bg-emerald-50 text-emerald-700',
+    Upcoming: 'bg-[#EEF3F8] text-[#315A83]',
     Overdue: 'bg-red-50 text-red-700',
-    'Due Today': 'bg-amber-50 text-amber-700',
+    'Due Today': 'bg-[#F5EFF2] text-[#75445F]',
     Unscheduled: 'bg-slate-100 text-slate-600',
   }
 
@@ -227,14 +227,14 @@ export default function Maintenance() {
   }
 
   const inputClass =
-    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10'
+    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#92516B] focus:ring-4 focus:ring-[#92516B]/10'
 
   return (
     <div>
 
       <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-600">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#92516B]">
             VEHICLE HEALTH
           </p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
@@ -249,7 +249,7 @@ export default function Maintenance() {
           type="button"
           onClick={openAddForm}
           disabled={vehicles.length === 0 || loading}
-          className="w-fit rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-fit rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3 text-sm font-bold text-white transition hover:from-[#92516B] hover:to-[#315A83] disabled:cursor-not-allowed disabled:opacity-50"
         >
           + Add Maintenance
         </button>
@@ -258,7 +258,7 @@ export default function Maintenance() {
       {notice && (
         <div
           role="status"
-          className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
+          className="mb-5 rounded-xl border border-[#DCCAD5] bg-[#F5EFF2] p-4 text-sm text-[#75445F]"
         >
           {notice}
         </div>
@@ -420,7 +420,7 @@ export default function Maintenance() {
               <button
                 type="submit"
                 disabled={saving || vehicles.length === 0}
-                className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-6 py-3 text-sm font-bold text-white transition hover:from-[#92516B] hover:to-[#315A83] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving
                   ? 'Saving...'
@@ -476,7 +476,7 @@ export default function Maintenance() {
             <button
               type="button"
               onClick={openAddForm}
-              className="mt-5 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400"
+              className="mt-5 rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3 text-sm font-bold text-white hover:from-[#92516B] hover:to-[#315A83]"
             >
               Record Your First Maintenance
             </button>
@@ -502,7 +502,7 @@ export default function Maintenance() {
 
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-xl">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EEF3F8] text-xl">
                       🔧
                     </div>
                     <div>
@@ -565,7 +565,7 @@ export default function Maintenance() {
                   <button
                     type="button"
                     onClick={() => openEditForm(record)}
-                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-emerald-400 hover:text-emerald-700"
+                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#92516B] hover:text-[#75445F]"
                   >
                     Edit
                   </button>

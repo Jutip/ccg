@@ -159,13 +159,13 @@ export default function Garage() {
     }
   }
   const inputClass =
-    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10'
+    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#92516B] focus:ring-4 focus:ring-[#92516B]/10'
 
   return (
     <div>
       <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-600">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#92516B]">
             PERSONAL GARAGE
           </p>
           <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
@@ -179,7 +179,7 @@ export default function Garage() {
         <button
           type="button"
           onClick={openAddForm}
-          className="w-fit rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+          className="w-fit rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3 text-sm font-bold text-white transition hover:from-[#92516B] hover:to-[#315A83]"
         >
           + Add Vehicle
         </button>
@@ -188,7 +188,7 @@ export default function Garage() {
       {notice && (
         <div
           role="status"
-          className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
+          className="mb-5 rounded-xl border border-[#DCCAD5] bg-[#F5EFF2] p-4 text-sm text-[#75445F]"
         >
           {notice}
         </div>
@@ -316,7 +316,7 @@ export default function Garage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                className="rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-6 py-3 text-sm font-bold text-white transition hover:from-[#92516B] hover:to-[#315A83] disabled:opacity-50"
               >
                 {saving
                   ? 'Saving...'
@@ -368,7 +368,7 @@ export default function Garage() {
           <button
             type="button"
             onClick={openAddForm}
-            className="mt-5 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400"
+            className="mt-5 rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3 text-sm font-bold text-white hover:from-[#92516B] hover:to-[#315A83]"
           >
             Add Your First Vehicle
           </button>
@@ -381,10 +381,10 @@ export default function Garage() {
               className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
 
-              <div className="flex min-h-36 items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950">
+              <div className="flex min-h-36 items-center justify-center bg-gradient-to-br from-[#744052] to-[#315A83]">
                 <div className="text-center">
                   <div className="text-7xl">🚘</div>
-                  <p className="mt-3 text-xs font-bold tracking-widest text-emerald-400">
+                  <p className="mt-3 text-xs font-bold tracking-widest text-[#E8DDE6]">
                     PERSONAL GARAGE
                   </p>
                 </div>
@@ -421,7 +421,7 @@ export default function Garage() {
                   <button
                     type="button"
                     onClick={() => openEditForm(vehicle)}
-                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-emerald-400 hover:text-emerald-700"
+                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#92516B] hover:text-[#75445F]"
                   >
                     Edit
                   </button>

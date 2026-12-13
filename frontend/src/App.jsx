@@ -45,9 +45,9 @@ function formatDate(dateValue) {
 
 function getStatusClasses(status) {
   const styles = {
-    Upcoming: 'bg-emerald-50 text-emerald-700',
+    Upcoming: 'bg-[#EEF3F8] text-[#315A83]',
     Overdue: 'bg-red-50 text-red-700',
-    'Due Today': 'bg-amber-50 text-amber-700',
+    'Due Today': 'bg-[#F5EFF2] text-[#75445F]',
   }
 
   return styles[status] ?? 'bg-slate-100 text-slate-600'
@@ -166,34 +166,34 @@ function App() {
       value: String(summary.total_vehicles ?? 0).padStart(2, '0'),
       description: 'Registered vehicles',
       icon: '🚗',
-      color: 'bg-blue-50 text-blue-600',
+      color: 'bg-[#EEF3F8] text-[#315A83]',
     },
     {
       label: 'Maintenance Records',
       value: String(summary.total_maintenance_records ?? 0).padStart(2, '0'),
       description: 'Recorded services',
       icon: '▤',
-      color: 'bg-violet-50 text-violet-600',
+      color: 'bg-[#F5EFF2] text-[#92516B]',
     },
     {
       label: 'Upcoming',
       value: String(summary.upcoming_maintenance ?? 0).padStart(2, '0'),
       description: 'Scheduled services',
       icon: '◷',
-      color: 'bg-emerald-50 text-[#92516B]',
+      color: 'bg-[#EEF3F8] text-[#315A83]',
     },
     {
       label: 'Overdue',
       value: String(summary.overdue_maintenance ?? 0).padStart(2, '0'),
       description: 'Needs attention',
       icon: '!',
-      color: 'bg-orange-50 text-orange-600',
+      color: 'bg-[#F5EFF2] text-[#75445F]',
     },
   ]
 
   if (checkingSession) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#151A2D] text-white">
         Checking your session...
       </div>
     )
@@ -265,7 +265,7 @@ function App() {
   <div className="flex items-center justify-between">
 
     <div>
-      <p className="text-xs font-semibold uppercase tracking-widest text-emerald-600">
+      <p className="text-xs font-semibold uppercase tracking-widest text-[#92516B]">
         Car Care Guide
       </p>
 
@@ -319,7 +319,7 @@ function App() {
         <div className="mx-auto max-w-7xl p-5 sm:p-8">
 
           {dashboardLoading && (
-            <div className="mb-5 rounded-xl bg-blue-50 p-4 text-sm text-blue-700">
+            <div className="mb-5 rounded-xl border border-[#DCE5EF] bg-[#EEF3F8] p-4 text-sm text-[#315A83]">
               Loading your garage and maintenance information...
             </div>
           )}
@@ -344,11 +344,11 @@ function App() {
             <>
               <section className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="text-sm font-medium text-emerald-600">YOUR VEHICLE OVERVIEW</p>
+                  <p className="text-sm font-medium text-[#92516B]">YOUR VEHICLE OVERVIEW</p>
                   <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Welcome back, {user.full_name.split(' ')[0]}!</h2>
                   <p className="mt-2 text-sm text-slate-500">Keep your vehicle healthy, one maintenance at a time.</p>
                 </div>
-                <div className="w-fit rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-700">● Your garage is active</div>
+                <div className="w-fit rounded-full border border-[#DCCAD5] bg-[#F5EFF2] px-4 py-2 text-xs font-semibold text-[#75445F]">● Your garage is active</div>
               </section>
 
               <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -397,10 +397,10 @@ function App() {
                       className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
                     >
 
-                      <div className="flex min-h-36 items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950">
+                      <div className="flex min-h-36 items-center justify-center bg-gradient-to-br from-[#744052] to-[#315A83]">
                         <div className="text-center">
                           <div className="text-7xl">🚘</div>
-                          <p className="mt-3 text-xs font-semibold tracking-widest text-emerald-400">
+                          <p className="mt-3 text-xs font-semibold tracking-widest text-[#E8DDE6]">
                             YOUR PERSONAL GARAGE
                           </p>
                         </div>
@@ -420,7 +420,7 @@ function App() {
                             </p>
                           </div>
 
-                          <span className="rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                          <span className="rounded-lg bg-[#F5EFF2] px-3 py-1.5 text-xs font-semibold text-[#75445F]">
                             Active Vehicle
                           </span>
 
@@ -506,7 +506,7 @@ function App() {
                         <div className="flex items-center justify-between gap-2">
 
                           <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-xl">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF3F8] text-xl">
                               🔧
                             </div>
 
@@ -553,12 +553,12 @@ function App() {
 
               )}
 
-                  <div className="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-5">
+                  <div className="mt-4 rounded-2xl border border-[#DCCAD5] bg-[#F5EFF2] p-5">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">💡</span>
                       <div>
-                        <p className="text-sm font-bold text-emerald-900">Car Care Reminder</p>
-                        <p className="mt-1 text-xs leading-relaxed text-emerald-800">Follow your vehicle manufacturer's recommended service intervals.</p>
+                        <p className="text-sm font-bold text-[#75445F]">Car Care Reminder</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#92516B]">Follow your vehicle manufacturer's recommended service intervals.</p>
                       </div>
                     </div>
                   </div>
@@ -592,7 +592,7 @@ function App() {
                         className="flex flex-col gap-3 border-b border-slate-100 p-5 last:border-0 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl">🔧</div>
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF3F8] text-xl">🔧</div>
                           <div>
                             <p className="font-bold">{record.maintenance_type}</p>
                             <p className="mt-1 text-xs text-slate-500">{record.vehicle_name} · {record.brand} {record.model}</p>
@@ -604,7 +604,7 @@ function App() {
                             <p className="text-xs text-slate-400">Last service</p>
                             <p className="mt-1 text-sm font-medium">{formatDate(record.maintenance_date)}</p>
                           </div>
-                          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Recorded</span>
+                          <span className="rounded-full bg-[#F5EFF2] px-3 py-1 text-xs font-semibold text-[#75445F]">Recorded</span>
                         </div>
                       </div>
                     ))
@@ -627,7 +627,7 @@ function App() {
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">This section is part of Car Care Guide. We'll build its features in the next development steps.</p>
                 <button
                   onClick={() => setActivePage('Dashboard')}
-                  className="mt-6 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
+                  className="mt-6 rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3 text-sm font-semibold text-white transition hover:from-[#92516B] hover:to-[#315A83]"
                 >Back to Dashboard</button>
               </div>
             </section>

@@ -73,25 +73,29 @@ export default function Auth({ onAuthenticated }) {
     }
 
     const inputClass =
-    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10'
+    'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#92516B] focus:ring-4 focus:ring-[#92516B]/10'
 
     return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-950 p-5">
+    <div className="flex min-h-screen items-center justify-center bg-[#151A2D] p-5">
         <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl lg:grid-cols-2">
-        <div className="relative hidden flex-col justify-between bg-slate-900 p-10 text-white lg:flex">
+        <div className="relative hidden flex-col justify-between bg-gradient-to-br from-[#151A2D] via-[#1B2035] to-[#315A83] p-10 text-white lg:flex">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500 text-2xl">🚗</div>
+              <img
+                src="/car-care-logo.png"
+                alt="Car Care Guide logo"
+                className="h-12 w-12 object-contain"
+              />
               <div>
-                <h2 className="font-extrabold tracking-wider">CAR CARE</h2>
-                <p className="text-xs tracking-widest text-emerald-400">GUIDE</p>
+                <h2 className="font-extrabold tracking-wider text-[#F5F2F6]">CAR CARE</h2>
+                <p className="text-xs tracking-widest text-[#B7C9E8]">GUIDE</p>
               </div>
             </div>
 
             <div className="mt-28">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-400">YOUR JOURNEY STARTS HERE</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D0A7BA]">YOUR JOURNEY STARTS HERE</p>
               <h1 className="mt-5 text-5xl font-extrabold leading-tight">Take care of
-                <span className="block text-emerald-400">your ride.</span>
+                <span className="block text-[#B7C9E8]">your ride.</span>
               </h1>
               <p className="mt-6 max-w-sm leading-relaxed text-slate-400">
                 Learn the basics of vehicle maintenance,
@@ -107,15 +111,19 @@ export default function Auth({ onAuthenticated }) {
           <div className="w-full max-w-md">
             <div className="mb-8 lg:hidden">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-xl">🚗</div>
+                <img
+                  src="/car-care-logo.png"
+                  alt="Car Care Guide logo"
+                  className="h-11 w-11 object-contain"
+                />
                 <div>
                   <h2 className="font-extrabold text-slate-900">CAR CARE GUIDE</h2>
-                  <p className="text-xs text-emerald-600">=Your vehicle companion=</p>
+                  <p className="text-xs text-[#92516B]">Your vehicle companion</p>
                 </div>
               </div>
             </div>
 
-            <p className="text-sm font-semibold uppercase tracking-widest text-emerald-600">{isRegistering ? 'GET STARTED' : 'WELCOME BACK'}</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#92516B]">{isRegistering ? 'GET STARTED' : 'WELCOME BACK'}</p>
             <h2 className="mt-3 text-3xl font-extrabold text-slate-900"> {isRegistering ? 'Create your account' : 'Sign in to your garage'}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-500"> {isRegistering ? 'Start organizing your vehicles and maintenance schedules.' : 'Your vehicles and maintenance records are waiting for you.'}</p>
 
@@ -131,7 +139,7 @@ export default function Auth({ onAuthenticated }) {
             {notice && (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700"
+                className="mt-6 rounded-xl border border-[#DCCAD5] bg-[#F5EFF2] p-3 text-sm text-[#75445F]"
               >
                 {notice}
               </div>
@@ -215,7 +223,7 @@ export default function Auth({ onAuthenticated }) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-emerald-500 px-5 py-3.5 font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl bg-gradient-to-r from-[#744052] to-[#315A83] px-5 py-3.5 font-bold text-white shadow-sm transition hover:from-[#92516B] hover:to-[#315A83] disabled:cursor-not-allowed disabled:opacity-60"
               > {loading ? 'Please wait...' : isRegistering ? 'Create Account' : 'Sign In'}
               </button>
             </form>
@@ -231,7 +239,7 @@ export default function Auth({ onAuthenticated }) {
                 onClick={() =>
                   changeMode(isRegistering ? 'login' : 'register')
                 }
-                className="font-bold text-emerald-700 hover:text-emerald-600"
+                className="font-bold text-[#75445F] hover:text-[#92516B]"
               >
                 {isRegistering ? 'Sign In' : 'Create Account'}
               </button>
